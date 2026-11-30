@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 /**
@@ -51,8 +50,8 @@ public abstract class Register {
             double moneyAvailable = getMoneyAvailable(scanner);
             boolean isMember = getIsMember(scanner);
 
-            boolean success = this.dealership.addUser(userType, firstName, lastName, username, password,
-                                                      String.valueOf(moneyAvailable), String.valueOf(isMember));
+            boolean success = this.dealership.getUserRegistry().addNewUser(userType, firstName, lastName, username,
+                    password, String.valueOf(moneyAvailable), String.valueOf(isMember));
             if (success) {
                 int newId = this.dealership.getUserRegistry().findByUsername(username).getId();
                 System.out.println("\nRegistered successfully! Your user ID is " + newId + ".\n");

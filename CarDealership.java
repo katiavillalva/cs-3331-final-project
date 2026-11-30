@@ -120,25 +120,6 @@ public class CarDealership {
     *  @return the user registry */
     public UserRegistry getUserRegistry() { return this.userRegistry; }
 
-    /** Creates a car from values entered by an admin and adds it to the inventory
-     *  @return true if the car was added, false if its VIN is already in the inventory
-     *  @throws IllegalArgumentException if any value is invalid */
-    public boolean addCar(String carType, String model, String condition, String price, String color,
-                          String capacity, String year, String mileage, String transmission,
-                          String hasTurbo, String fuelType, String vin, String carsAvailable) {
-        return this.inventory.add(CAR_FACTORY.createCar(carType, model, condition, price, color, capacity,
-                year, mileage, transmission, hasTurbo, fuelType, vin, carsAvailable));
-    }
-
-    /** Creates a user from values entered in the program and adds them to the registry
-     *  @return true if the user was added, false if the username is already taken
-     *  @throws IllegalArgumentException if any value is invalid */
-    public boolean addUser(String userType, String firstName, String lastName, String username,
-                           String password, String moneyAvailable, String isMember) {
-        return this.userRegistry.add(USER_FACTORY.createUser(userType, firstName, lastName, username,
-                password, moneyAvailable, isMember));
-    }
-
     /**
      * Processes a car purchase: calculates the price, charges the customer, updates stock,
      * and returns the invoice.
@@ -325,8 +306,8 @@ public class CarDealership {
 
                     if (this.invoices.putIfAbsent(invoice.getInvoiceID(), invoice) == null) {
                         successes++;
-                        CAR_FACTORY.reserveId(invoice.getCarSoldId());
-                        USER_FACTORY.reserveId(invoice.getCustomerId());
+                        this.inventory.reserveId(invoice.getCarSoldId());
+                        this.userRegistry.reserveId(invoice.getCustomerId());
                         if (!invoice.isReturned()) {
                             this.revenue = roundToCents(this.revenue + invoice.getSubtotal());
                         }

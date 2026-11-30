@@ -150,7 +150,6 @@ public class AdminMenu extends UserMenu {
         }
     }
 
-
     /** Menu for managing cars (Add, View, Update, Delete, Back). */
     private void runManageCarsMenu() {
         Menu menu = new Menu(List.of("Add", "View", "Update", "Delete", "Back"), "MANAGE CARS");
@@ -197,9 +196,9 @@ public class AdminMenu extends UserMenu {
             boolean hasTurbo = Menu.askUntilValid(this.scanner, "Turbo? (y/n, blank for no): ", this::checkTurbo);
 
             // Every value is already valid; the car factory checks them again when it creates the car
-            if (this.dealership.addCar(carType, model, condition, String.valueOf(price), color,
-                                       String.valueOf(capacity), String.valueOf(year), String.valueOf(mileage),
-                                       transmission, hasTurbo ? "Yes" : "No", fuelType, vin, String.valueOf(stock))) {
+            if (this.dealership.getInventory().addNewCar(carType, model, condition, String.valueOf(price), color,
+                    String.valueOf(capacity), String.valueOf(year), String.valueOf(mileage),
+                    transmission, hasTurbo ? "Yes" : "No", fuelType, vin, String.valueOf(stock))) {
                 save();
                 System.out.println("Car added successfully to inventory!");
                 this.logger.writeLog(this.admin.getUsername(), "Added new car: " + model);
@@ -210,7 +209,6 @@ public class AdminMenu extends UserMenu {
             System.out.println(e.getMessage() + " No car was added.");
         }
     }
-
 
     /**
      * Checks that a car type is Sedan, SUV, Hatchback, or Pickup (any capitalization).

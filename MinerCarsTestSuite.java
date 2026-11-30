@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * 2. CarDealership.returnCar()
  * 3. CarInventory.filter()
  * 4. Invoice tax (6.25%) and membership discount (10%) calculations
- * 5. CarDealership.addUser() (registration and unique usernames)
+ * 5. UserRegistry.addNewUser() (registration and unique usernames)
  * 6. Searchable.matches() implementation on Car and User
  *
  * Each test starts with a new dealership containing two cars and two customers. Car and user IDs are
@@ -41,19 +41,19 @@ public class MinerCarsTestSuite {
     public void setUp() {
         dealership = new CarDealership("Test Dealership");
 
-        // Add cars through the dealership, which validates them and assigns IDs
+        // Add cars through the inventory, which validates them with its factory and assigns IDs
         // (car type, model, condition, price, color, capacity, year, mileage, transmission, turbo, fuel type, VIN, stock)
-        dealership.addCar("Sedan", "Toyota Camry", "New", "20000", "Silver", "5", "2022", "1500",
+        dealership.getInventory().addNewCar("Sedan", "Toyota Camry", "New", "20000", "Silver", "5", "2022", "1500",
                           "Automatic", "Yes", "Gasoline", SEDAN_VIN, "3");
-        dealership.addCar("SUV", "Toyota RAV4", "Used", "15000", "Blue", "5", "2019", "45000",
+        dealership.getInventory().addNewCar("SUV", "Toyota RAV4", "Used", "15000", "Blue", "5", "2019", "45000",
                           "Automatic", "No", "Gasoline", SUV_VIN, "2");
         testSedan = findCarByVin(SEDAN_VIN);
         testSUV = findCarByVin(SUV_VIN);
 
-        // Add customers through the dealership: each starts with $30,000; only Jane is a member
+        // Add customers through the user registry: each starts with $30,000; only Jane is a member
         // (user type, first name, last name, username, password, money available, is member)
-        dealership.addUser("customer", "John", "Doe", "johndoe", "password123", "30000", "false");
-        dealership.addUser("customer", "Jane", "Smith", "janesmith", "pass456", "30000", "true");
+        dealership.getUserRegistry().addNewUser("customer", "John", "Doe", "johndoe", "password123", "30000", "false");
+        dealership.getUserRegistry().addNewUser("customer", "Jane", "Smith", "janesmith", "pass456", "30000", "true");
         testCustomer = (Customer) dealership.getUserRegistry().findByUsername("johndoe");
         memberCustomer = (Customer) dealership.getUserRegistry().findByUsername("janesmith");
     }
@@ -73,10 +73,7 @@ public class MinerCarsTestSuite {
         return null;
     }
 
-    // =========================================================================
     // TEST 1: CarDealership.sellCar() & InsufficientFundsException
-    // =========================================================================
-
     @Test
     @DisplayName("1. sellCar() - Successful Purchase, Insufficient Funds, and Out of Stock")
     public void testSellCar() throws InsufficientFundsException {
@@ -109,10 +106,7 @@ public class MinerCarsTestSuite {
         assertEquals(30000.00, memberCustomer.getMoneyAvailable(), 0.01, "An out-of-stock purchase must not charge the customer.");
     }
 
-    // =========================================================================
     // TEST 2: CarDealership.returnCar()
-    // =========================================================================
-
     @Test
     @DisplayName("2. returnCar() - Vehicle Return & Full Refund Calculation")
     public void testReturnCar() throws InsufficientFundsException {
@@ -147,10 +141,7 @@ public class MinerCarsTestSuite {
         }
     }
 
-    // =========================================================================
     // TEST 3: CarInventory.filter()
-    // =========================================================================
-
     @Test
     @DisplayName("3. filter() - Filtering by Price Range (+/- $5000), Condition, and Type")
     public void testFilterCars() {
@@ -179,10 +170,7 @@ public class MinerCarsTestSuite {
         assertTrue(inventory.filter(testSedan.getId(), null, null, 0).isEmpty(), "Out-of-stock cars should not be shown.");
     }
 
-    // =========================================================================
     // TEST 4: Invoice Tax (6.25%) & Member Discount (10%)
-    // =========================================================================
-
     @Test
     @DisplayName("4. Invoice - Tax (6.25%) and Membership Discount (10%) Accuracy")
     public void testInvoiceCalculations() throws InsufficientFundsException {
@@ -205,15 +193,12 @@ public class MinerCarsTestSuite {
         assertEquals(38000.00, dealership.getRevenue(), 0.01, "Revenue should be $20,000 + $18,000.");
     }
 
-    // =========================================================================
-    // TEST 5: CarDealership.addUser()
-    // =========================================================================
-
+    // TEST 5: UserRegistry.addNewUser()
     @Test
-    @DisplayName("5. addUser() - User Registration & Unique Username Enforcement")
+    @DisplayName("5. addNewUser() - User Registration & Unique Username Enforcement")
     public void testRegisterUser() {
         // Register new customer
-        boolean registered = dealership.addUser("customer", "Alice", "Brown", "aliceb", "securepass", "5000", "false");
+        boolean registered = dealership.getUserRegistry().addNewUser("customer", "Alice", "Brown", "aliceb", "securepass", "5000", "false");
         assertTrue(registered, "New user registration should succeed.");
         User alice = dealership.getUserRegistry().findByUsername("aliceb");
         assertNotNull(alice, "Registered user must exist in the user registry.");
@@ -221,12 +206,12 @@ public class MinerCarsTestSuite {
         assertEquals(5000.00, ((Customer) alice).getMoneyAvailable(), 0.01, "Starting balance should be saved.");
 
         // Try registering a duplicate username (usernames ignore capitalization)
-        boolean duplicate = dealership.addUser("customer", "Alice", "Smith", "AliceB", "otherpass", "1000", "false");
-        assertFalse(duplicate, "addUser() must reject duplicate usernames.");
+        boolean duplicate = dealership.getUserRegistry().addNewUser("customer", "Alice", "Smith", "AliceB", "otherpass", "1000", "false");
+        assertFalse(duplicate, "addNewUser() must reject duplicate usernames.");
 
         // Invalid values are rejected
         try {
-            dealership.addUser("customer", "Bob", "Lee", "boblee", "pw", "-50", "false");
+            dealership.getUserRegistry().addNewUser("customer", "Bob", "Lee", "boblee", "pw", "-50", "false");
             fail("A negative starting balance should be rejected.");
         } catch (IllegalArgumentException e) {
             // expected
@@ -234,10 +219,7 @@ public class MinerCarsTestSuite {
         assertNull(dealership.getUserRegistry().findByUsername("boblee"), "A rejected user must not be added.");
     }
 
-    // =========================================================================
     // TEST 6: Searchable.matches() Interface Implementation
-    // =========================================================================
-
     @Test
     @DisplayName("6. Searchable.matches() - Polymorphic Query Matching for Car & User")
     public void testSearchableInterface() {

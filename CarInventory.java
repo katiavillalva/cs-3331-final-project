@@ -60,6 +60,43 @@ public class CarInventory {
     }   
 
 
+    /**
+     * Creates a new car from values entered by an admin, assigns it the next car ID, and adds it to
+     * the inventory. The car factory validates every value.
+     *
+     * @param carType       the car type (Sedan, SUV, Hatchback, or Pickup)
+     * @param model         the make and model name
+     * @param condition     the condition (New or Used)
+     * @param price         the price in USD (greater than 0)
+     * @param color         the exterior color
+     * @param capacity      the passenger seating capacity (greater than 0)
+     * @param year          the model year
+     * @param mileage       the mileage (0 or more)
+     * @param transmission  the transmission type
+     * @param hasTurbo      "Yes" if the car has a turbo; anything else, including blank, means no
+     * @param fuelType      the fuel type
+     * @param vin           the 17-character Vehicle Identification Number
+     * @param carsAvailable the number of cars available for sale (0 or more)
+     * @return true if the car was added, false if its VIN is already in the inventory
+     * @throws IllegalArgumentException if any value other than turbo is invalid
+     */
+    public boolean addNewCar(String carType, String model, String condition, String price, String color,
+                             String capacity, String year, String mileage, String transmission,
+                             String hasTurbo, String fuelType, String vin, String carsAvailable) {
+        return add(this.carFactory.createCar(carType, model, condition, price, color, capacity,
+                year, mileage, transmission, hasTurbo, fuelType, vin, carsAvailable));
+    }
+
+    /**
+     * Makes sure cars created later get an ID higher than the given one, such as a car ID that is
+     * still on an invoice even though the car was deleted.
+     *
+     * @param idIn an ID that must never be given to a new car
+     */
+    public void reserveId(int idIn) {
+        this.carFactory.reserveId(idIn);
+    }
+
     /** Deletes a car from the inventory
      *
      * @param idIn the ID of the car to delete
