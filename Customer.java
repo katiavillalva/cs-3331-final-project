@@ -1,120 +1,109 @@
+import java.util.Locale;
 /**
- * Represents a customer in the system who can purchase cars, maintain a budget, 
- * and opt for a Miner Cars membership. Extends the abstract class {@link User}.
+ * Represents a customer in the system with a budget, membership status, and car purchase counts. Extends {@link User}.
  * 
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 2.0
- * @since November 14, 2026
+ * @version 3.0
+ * @since November 25, 2026
  */
 public class Customer extends User {
+    /** The number of cars purchased from the dealership, default 0 */
     private int numCarsPurchased = 0;
+
+    /** The amount of funds available in the system, default 0.0 */
     private double moneyAvailable = 0.0;
+
+    /** Whether the customer is a member of the dealership, default false*/
     private boolean isMember = false;
-    public final double MEMBERSHIP_DISCOUNT = 0.10;  
 
     /**
-     * Constructs a new Customer with the specified personal and login details.
-     * Automatically sets the user type to "customer".
+     * Constructs a new Customer with personal and login details.
      * 
-     * @param firstName the customer's first name
-     * @param lastName  the customer's last name
-     * @param userID    the customer's unique ID
-     * @param username  the customer's unique username
-     * @param password  the customer's password
+     * @param firstNameIn the customer's first name
+     * @param lastNameIn  the customer's last name
+     * @param userIdIn    the customer's unique ID
+     * @param usernameIn  the customer's login username
+     * @param passwordIn  the customer's password
      */
-    public Customer(String firstName, String lastName, int userID, String username, String password) {
-        super(firstName, lastName, userID, "customer", username, password);
+    public Customer(String firstNameIn, String lastNameIn, int userIdIn, String usernameIn, String passwordIn) {
+        super(firstNameIn, lastNameIn, userIdIn, "customer", usernameIn, passwordIn);
     }
 
-    // ==================== Setters ====================
+    /** Set the customer's membership status 
+     * @param isMember true to activate membership, false otherwise */
+    public void setIsMember(boolean isMember) { this.isMember = isMember; }
+
+    /** Sets the number of cars purchased by the customer 
+     * @param numIn the number of cars bought at the dealership  */
+    public void setNumCarsPurchased(int numIn) { this.numCarsPurchased = numIn; }
+
+    /** Get the number of cars purchased by the customer 
+     * @return total count of cars purchased */
+    public int getNumCarsPurchased() { return this.numCarsPurchased; }
+
+    /** Get the customer's membership status
+     *  @return true if customer is a member, false otherwise */
+    public boolean getIsMember() { return this.isMember; }
+
+    /** Get the customer's total available funds 
+    * @return current available account balance */
+    public double getMoneyAvailable() { return this.moneyAvailable; }
+
 
     /**
-     * Sets the customer's membership status.
+     * Adds funds to the account balance
      * 
-     * @param isMember true if the customer opts for membership, false otherwise
+     * @param amountIn dollar amount to add (positive) 
+     * @return true if balance updated successfully, false otherwise
      */
-    public void setIsMember(boolean isMember) { 
-        this.isMember = isMember; 
-    }
-
-    // ==================== Getters ====================
-
-    /**
-     * Returns the number of cars purchased by the customer.
-     * 
-     * @return the number of cars purchased
-     */
-    public int getNumCarsPurchased() { 
-        return this.numCarsPurchased; 
-    }
-
-    /**
-     * Returns the customer's membership status.
-     * 
-     * @return true if the customer is a member, false otherwise
-     */
-    public boolean getIsMember() { 
-        return this.isMember; 
-    }
-
-    /**
-     * Returns the customer's available money budget.
-     * 
-     * @return the money available in the account
-     */
-    public double getMoneyAvailable() { 
-        return this.moneyAvailable; 
-    }
-
-    // ==================== Core Methods ====================
-
-    /**
-     * Adds or deducts an amount from the customer's available money. 
-     * Throws an exception if the resulting balance would be negative.
-     * 
-     * @param amountIn the amount to add (can be negative to deduct from the available money)
-     * @throws IllegalArgumentException if the resulting balance drops below zero
-     */
-    public boolean updateMoneyAvailable(double amountIn) {
-        if (this.moneyAvailable + amountIn < 0) {
-            System.out.printf("Insufficient funds. Cannot deduct $%.2f from available money.%n", -amountIn);
-            System.out.printf("Current available money: $%.2f%n", this.moneyAvailable);
-            return false; // Insufficient funds, cannot deduct
-        } 
-        this.moneyAvailable += amountIn;
-        return true;
-    }
-
-/**
-     * Attempts to purchase the specified car. Validates if the customer has 
-     * sufficient funds, deducts the car price from their available balance, 
-     * and increments the number of cars purchased.
-     * 
-     * @param carIn the Car object to purchase
-     * @return true if the purchase was successful, false if funds are insufficient or car is null
-     */
-    public boolean purchaseCar(Car carIn) {
-        if (carIn == null) {
+    public boolean addFunds(double amountIn) {
+        if (!(amountIn > 0)){
             return false;
-        }
-        double price = carIn.getPrice();
-        if (this.isMember) {
-            price -= price * MEMBERSHIP_DISCOUNT; // Apply membership discount
-        }
-        if (this.updateMoneyAvailable(-price) == false) {
-            return false; // Insufficient funds, cannot purchase
-        }
-        this.numCarsPurchased++; // Increment the number of cars purchased
+        } 
+        this.moneyAvailable = this.moneyAvailable + amountIn;
         return true;
     }
 
-    /** Overridden toString method 
-     * @return String containing all profile information except the password
+    /**
+     * Deducts funds from the account balance 
+     * 
+     * @param amountIn dollar amount to remove (positive) 
+     * @throws InsufficientFundsException if the balance is less than the amount to deduct
+     * @return true if balance updated successfully, false otherwise 
+     */
+    public boolean deductFunds(double amountIn) throws InsufficientFundsException{
+        if (!(amountIn > 0)){
+            return false;
+        } else if (this.moneyAvailable < amountIn) {
+            throw new InsufficientFundsException(amountIn, this.moneyAvailable);
+        }
+        this.moneyAvailable = this.moneyAvailable - amountIn;
+        return true;
+    }
+
+    /** Adds one car to the customer's car count */
+    public void incrementNumCarsPurchased() {
+        this.numCarsPurchased++;
+    }
+
+    /** Customer details as a String 
+     * @return the formatted String containing the customer's attribute values
      */
     @Override
     public String toString() {
-        return String.format("%-5d %-15s %-15s %-15s $%-12.2f %-8b %-8s",
-                        this.userID, this.firstName, this.lastName, this.username,
-                        this.moneyAvailable, this.isMember, this.userType);
+        return  String.format("%-5s %-15s %-15s %-15s %-15s %-13s %-10s %-8s",
+            this.id, this.firstName, this.lastName, this.username, this.moneyAvailable, this.isMember, this.userType);
+    }
+
+    /**
+     * Returns this customer's data as one row of the users CSV file.
+     *
+     * @return the comma-separated row
+     */
+    @Override
+    public String toCsvRow() {
+        return String.format(Locale.US, "%d,%s,%s,%.2f,%d,%s,%s,%s,Customer",
+                this.id, this.firstName, this.lastName, this.moneyAvailable, this.numCarsPurchased,
+                (this.isMember ? "TRUE" : "FALSE"), this.username, this.password);
     }
 }

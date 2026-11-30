@@ -1,0 +1,2 @@
+InvoiceID,DealershipName,CustomerID,CustomerName,CarID,CarType,CarVIN,BasePrice,MembershipDiscount,Subtotal,TaxAmount,TotalPaid,Refunded
+1,MinerCars,2,Jason Bourne,100,Hatchback,7R8A7T8XAH9BKD0U4,24443.93,2444.39,21999.54,1374.97,23374.51,false

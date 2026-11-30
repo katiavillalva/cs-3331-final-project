@@ -1,3 +1,4 @@
+doc/
 *.class
 log.txt
 user_data.csv

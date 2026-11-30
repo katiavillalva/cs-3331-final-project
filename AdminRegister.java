@@ -1,4 +1,4 @@
-
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -6,10 +6,13 @@ import java.util.Scanner;
  * Admins can register both customer and admin accounts.
  *
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 1.0
+ * @version 1.6
  * @since November 17, 2026
  */
 public class AdminRegister extends Register {
+    /** The allowed user types, in lowercase */
+    private static final List<String> USER_TYPES = List.of("admin", "customer");
+
     /** The logged-in admin who is registering the new user */
     private final Admin admin;
 
@@ -29,52 +32,56 @@ public class AdminRegister extends Register {
     }
 
     /**
-     * Gets the type of user to register from the user input.
+     * Gets the type of user to register from the user input, asking again until it is valid.
      * @param scanner the scanner reading input from the console
      * @return "admin" or "customer"
-     * @throws IllegalArgumentException if the input is not a valid user type
+     * @throws IllegalArgumentException if the user types "cancel"
      */
     @Override
     protected String getUserType(Scanner scanner) {
-        System.out.print("Enter user type " + UserFactory.USER_TYPES + ": ");
-        userType = Validator.validateUserType(scanner.nextLine());
-        return userType;
+        this.userType = Menu.askUntilValid(scanner, "Enter user type (admin or customer): ", this::checkUserType);
+        return this.userType;
     }
 
     /**
-     * Gets the new user's starting balance from the user input.
+     * Checks that a user type is admin or customer (any capitalization).
+     *
+     * @param input the user type entered
+     * @return the user type in lowercase
+     * @throws IllegalArgumentException if it is not one of the allowed types
+     */
+    private String checkUserType(String input) {
+        return Validator.validateType(input, USER_TYPES, "user type");
+    }
+
+    /**
+     * Gets the new user's starting balance from the user input, asking again until it is valid.
      * Only customers have a balance, so admins start at 0.
      * @param scanner the scanner reading input from the console
-     * @return the initial money available
-     * @throws IllegalArgumentException if the input is invalid
+     * @return the initial money available (0 or more)
+     * @throws IllegalArgumentException if the user types "cancel"
      */
     @Override
     protected double getMoneyAvailable(Scanner scanner) {
-        if (userType.equals("admin")) {
+        if (this.userType.equals("admin")) {
             return 0.0;
         }
-        System.out.print("Enter initial money available ($): ");
-        return Validator.validatePrice(scanner.nextLine());
+        return Menu.askUntilValid(scanner, "Enter initial money available ($): ", Validator::validateNonnegativeDouble);
     }
 
     /**
-     * Gets whether the new user is a member.
+     * Gets whether the new user is a member, asking again until the answer is y or n.
      * Only customers can be members, so admins are never members.
      * @param scanner the scanner reading input from the console
      * @return true if the new user is a member, false otherwise
-     * @throws IllegalArgumentException if the input is not y or n
+     * @throws IllegalArgumentException if the user types "cancel"
      */
     @Override
     protected boolean getIsMember(Scanner scanner) {
-        if (userType.equals("admin")) {
+        if (this.userType.equals("admin")) {
             return false;
         }
-        System.out.print("Make this customer a member? (y/n): ");
-        String input = Validator.validateString(scanner.nextLine()).toLowerCase();
-        if (!input.equals("y") && !input.equals("n")) {
-            throw new IllegalArgumentException("Invalid. Please enter y or n.");
-        }
-        return input.equals("y");
+        return Menu.askUntilValid(scanner, "Make this customer a member? (y/n): ", Validator::validateConfirmation);
     }
 
     /**
@@ -83,6 +90,6 @@ public class AdminRegister extends Register {
      */
     @Override
     protected void logRegistration(String username) {
-        logger.writeLog(admin.getUsername(), "Added new " + userType + " account with username: " + username);
+        this.logger.writeLog(this.admin.getUsername(), "Added new " + this.userType + " account with username: " + username);
     }
 }

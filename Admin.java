@@ -12,13 +12,25 @@ public class Admin extends User {
      * Constructs a new Admin with the specified personal and login details.
      * Automatically sets the user type to "admin".
      * 
-     * @param firstName the admin's first name
-     * @param lastName  the admin's last name
-     * @param userID    the admin's unique ID
-     * @param username  the admin's unique username
-     * @param password  the admin's password
+     * @param firstNameIn the admin's first name
+     * @param lastNameIn  the admin's last name
+     * @param userIdIn    the admin's unique ID
+     * @param usernameIn  the admin's unique username
+     * @param passwordIn  the admin's password
      */
-    public Admin(String firstName, String lastName, int userID, String username, String password) {
-        super(firstName, lastName, userID, "admin", username, password);
+    public Admin(String firstNameIn, String lastNameIn, int userIdIn, String usernameIn, String passwordIn) {
+        super(firstNameIn, lastNameIn, userIdIn, "admin", usernameIn, passwordIn);
+    }
+
+    /**
+     * Returns this admin's data as one row of the users CSV file. The money, cars purchased,
+     * and membership columns are left blank because admins do not have them.
+     *
+     * @return the comma-separated row
+     */
+    @Override
+    public String toCsvRow() {
+        return String.format("%d,%s,%s,,,,%s,%s,Admin",
+                this.id, this.firstName, this.lastName, this.username, this.password);
     }
 }

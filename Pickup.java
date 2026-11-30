@@ -1,44 +1,38 @@
 /**
- * Represents a Pickup vehicle. 
- * Extends the abstract class Car and provides methods unique to the subclass.
+ * Concrete subclass representing a Pickup truck in the dealership system.
+ * Extends the abstract Car class.
  * 
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 1.1
- * @since November 17, 2026
+ * @version 2.5
+ * @since November 25, 2026
  */
 public class Pickup extends Car {
 
     /**
-     * Constructs a new Pickup with the specified attributes.
-     * Automatically sets the car type to "Pickup".
+     * Constructs a new Pickup truck instance with all specified attributes.
      * 
-     * @param id            Unique identifier for the car
-     * @param model         Model name of the car
-     * @param condition     Condition of the car (e.g., New, Used)
-     * @param price         Price of the car
-     * @param color         Color of the car
-     * @param capacity      Passenger seating capacity
-     * @param mileage       Car mileage in miles
-     * @param transmission  Transmission type (e.g., Automatic, Manual)
-     * @param fuelType      Fuel type (e.g., Gasoline, Electric, Hybrid)
-     * @param VIN           Vehicle Identification Number
-     * @param carsAvailable Quantity available in inventory
+     * @param id            the numerical car ID
+     * @param model         the model name
+     * @param condition     the vehicle condition (New/Used)
+     * @param price         the retail price
+     * @param color         the exterior color
+     * @param capacity      the seating capacity
+     * @param year          the manufacturing model year
+     * @param mileage       the accumulated mileage
+     * @param transmission  the transmission type
+     * @param hasTurbo      true if turbo-equipped
+     * @param fuelType      the fuel type
+     * @param VIN           the vehicle identification number
+     * @param carsAvailable the stock quantity
      */
     public Pickup(int id, String model, String condition, double price, String color, 
-                  int capacity, int mileage, String transmission, String fuelType, 
-                  String VIN, int carsAvailable) {
-        super(id, "Pickup", model, condition, price, color, capacity, mileage, transmission, fuelType, VIN, carsAvailable);
+                  int capacity, int year, int mileage, String transmission, 
+                  boolean hasTurbo, String fuelType, String VIN, int carsAvailable) {
+        super(id, "Pickup", model, condition, price, color, capacity, year, mileage, transmission, hasTurbo, fuelType, VIN, carsAvailable);
     }
 
-    /**
-     * Displays pickup-specific specifications such as bed capacity and towing capabilities.
-     */
     @Override
     public void displayCarSpecs() {
-        System.out.println("--- Pickup Specific Specifications ---");
-        System.out.println("Body Style: Extended / Crew Cab Pickup");
-        System.out.println("Bed Capacity: Heavy-duty open cargo bed");
-        System.out.println("Towing & Hauling: High towing capacity with 4WD support");
-        System.out.println("--------------------------------------");
+        System.out.println("[Pickup Specs] " + toString());
     }
 }

@@ -3,11 +3,8 @@ import java.util.List;
 /** Class with methods to check if a user input is valid format and throw exceptions with descriptive error messages. */
 public class Validator {
 
-    // ==================== Constructor ====================
-    /** No-arg private constructor */
+    /** No-argument private constructor */
     private Validator() { }
-
-    // ==================== Static validation methods ====================
 
     /** Returns the input if it is a valid ID format
      * @param input the String to validate
@@ -60,7 +57,7 @@ public class Validator {
      * @return the lowercase input if it is an allowed option
      * @throws IllegalArgumentException if the input is not one of the options
      */
-    public static String validateOption(String input, List<String> options, String name) {
+    public static String validateType(String input, List<String> options, String name) {
         input = validateString(input).toLowerCase();
         if (!options.contains(input)) {
             throw new IllegalArgumentException("Invalid " + name + ". Must be one of: " + options);
@@ -68,30 +65,22 @@ public class Validator {
     return input;
     }
 
-    /** Returns the input if it is a valid car type
-     * @param input the String to validate
-     * @return the input if it is a valid car type
-     * @throws IllegalArgumentException if the input not a valid car subclass
-     */
-    public static String validateCarType(String input) {
-        return validateOption(input, CarFactory.CAR_TYPES, "car type");
+    /** Checks that the input is a yes or no answer, ignoring case and surrounding whitespace
+    * @param input the String to validate
+    * @return true if the input is "y", false if it is "n" 
+    * @throws IllegalArgumentException if the input is not one of those answers
+    */
+    public static boolean validateConfirmation(String input) {
+        String answer = validateType(input, List.of("y", "n"), "confirmation");
+        return answer.equals("y");
     }
 
-    /** Returns the input if it is a valid user type
-     * @param input the String to validate
-     * @return the input if it is a valid user type ("admin, "customer")
-     * @throws IllegalArgumentException if the input not a valid user type 
-     */
-     public static String validateUserType(String input) {
-        return validateOption(input, UserFactory.USER_TYPES, "user type");
-    }
-
-     /** Returns the input parsed as a double if it is a valid price
+     /** Returns the input parsed as a double if it greater than or equal to 0
      * @param input the String to validate
      * @return the input as a double if it is a valid price (numeric and nonnegative)
      * @throws IllegalArgumentException if the input is invalid 
      */
-    public static double validatePrice(String input) {
+    public static double validateNonnegativeDouble(String input) {
         try {
             input = validateNonempty(input);
             double price = Double.parseDouble(input);
@@ -102,15 +91,6 @@ public class Validator {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Invalid. Amount must be a nonnegative number.");
         }
-    }
-
-    /** Returns the input if it is a valid car condition
-     * @param input the String to validate
-     * @return the car condition from the valid input ("new, "used")
-     * @throws IllegalArgumentException if the input not a valid car condition
-     */
-    public static String validateCondition(String input) {
-        return validateOption(input, CarFactory.CAR_CONDITION_TYPES, "car condition");
     }
 
     /** Returns the trimmed input if it is nonempty and does not contain commas 
@@ -126,6 +106,4 @@ public class Validator {
             throw new IllegalArgumentException("Input cannot contain commas.");
         }
     }
-
-
 }

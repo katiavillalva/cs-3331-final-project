@@ -7,7 +7,10 @@
  * @since November 10, 2026
  */
 public abstract class Person {
+    /** The person's first name */
     protected String firstName; 
+
+     /** The person's last name */
     protected String lastName;
 
     /**
@@ -20,8 +23,6 @@ public abstract class Person {
         this.firstName = firstName;
         this.lastName = lastName;
     }
-
-    // ==================== Setters ====================
 
     /**
      * Sets the person's first name.
@@ -41,7 +42,6 @@ public abstract class Person {
         this.lastName = lastName;
     }
 
-    // ==================== Getters ====================
 
     /**
      * Returns the person's first name.

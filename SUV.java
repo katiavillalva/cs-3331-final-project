@@ -1,44 +1,41 @@
 /**
- * Represents a SUV vehicle. 
- * Extends the abstract class Car and provides methods unique to the subclass.
+ * Concrete subclass representing an SUV (Sport Utility Vehicle) in the dealership system.
+ * Extends the abstract Car class.
  * 
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 1.0
- * @since November 10, 2026
+ * @version 2.5
+ * @since November 25, 2026
  */
 public class SUV extends Car {
 
     /**
-     * Constructs a new SUV with the specified attributes.
-     * Automatically sets the car type to "SUV".
+     * Constructs a new SUV instance with all specified attributes.
      * 
-     * @param id            Unique identifier for the car
-     * @param model         Model name of the car
-     * @param condition     Condition of the car (e.g., New, Used)
-     * @param price         Price of the car
-     * @param color         Color of the car
-     * @param capacity      Passenger seating capacity
-     * @param mileage       Car mileage in miles
-     * @param transmission  Transmission type (e.g., Automatic, Manual)
-     * @param fuelType      Fuel type (e.g., Gasoline, Electric, Hybrid)
-     * @param VIN           Vehicle Identification Number
-     * @param carsAvailable Quantity available in inventory
+     * @param id            the numerical car ID
+     * @param model         the model name
+     * @param condition     the vehicle condition (New/Used)
+     * @param price         the retail price
+     * @param color         the exterior color
+     * @param capacity      the seating capacity
+     * @param year          the manufacturing model year
+     * @param mileage       the accumulated mileage
+     * @param transmission  the transmission type
+     * @param hasTurbo      true if turbo-equipped
+     * @param fuelType      the fuel type
+     * @param VIN           the vehicle identification number
+     * @param carsAvailable the stock quantity
      */
     public SUV(int id, String model, String condition, double price, String color, 
-               int capacity, int mileage, String transmission, String fuelType, 
-               String VIN, int carsAvailable) {
-        super(id, "SUV", model, condition, price, color, capacity, mileage, transmission, fuelType, VIN, carsAvailable);
+               int capacity, int year, int mileage, String transmission, 
+               boolean hasTurbo, String fuelType, String VIN, int carsAvailable) {
+        super(id, "SUV", model, condition, price, color, capacity, year, mileage, transmission, hasTurbo, fuelType, VIN, carsAvailable);
     }
 
     /**
-     * Displays SUV-specific specifications such as drivetrain, ground clearance, and seating layout.
+     * Displays SUV-specific specifications and details.
      */
     @Override
     public void displayCarSpecs() {
-        System.out.println("--- SUV Specific Specifications ---");
-        System.out.println("Body Style: Sport Utility Vehicle");
-        System.out.println("Drivetrain: All-Wheel Drive (AWD) / Four-Wheel Drive (4WD)");
-        System.out.println("Capacity & Utility: High ground clearance with spacious multi-row seating");
-        System.out.println("-----------------------------------");
+        System.out.println("[SUV Specs] " + toString());
     }
 }

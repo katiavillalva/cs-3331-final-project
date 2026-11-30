@@ -1,11 +1,10 @@
-
 import java.util.Scanner;
 
 /**
- * Class which handles the logic for a user who is not an admin registering an new account in the system.
+ * Class which handles the logic for a user who is not an admin registering a new account in the system.
  *
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 1.0
+ * @version 1.7
  * @since November 17, 2026
  */
 public class UserRegister extends Register {
@@ -29,31 +28,25 @@ public class UserRegister extends Register {
     }
 
     /**
-     * Gets the new user's starting balance from the user input.
+     * Gets the new user's starting balance from the user input, asking again until it is valid.
      * @param scanner the scanner reading input from the console
-     * @return the initial money available
-     * @throws IllegalArgumentException if the input is invalid
+     * @return the initial money available (0 or more)
+     * @throws IllegalArgumentException if the user types "cancel"
      */
     @Override
     protected double getMoneyAvailable(Scanner scanner) {
-        System.out.print("Enter initial money available ($): ");
-        return Validator.validatePrice(scanner.nextLine());
+        return Menu.askUntilValid(scanner, "Enter initial money available ($): ", Validator::validateNonnegativeDouble);
     }
 
     /**
-     * Gets whether the new user is a member of the dealership.
+     * Gets whether the new user is a member of the dealership, asking again until the answer is y or n.
      * @param scanner the scanner reading input from the console
      * @return true if the new user is a member, false otherwise
-     * @throws IllegalArgumentException if the input is not y or n
+     * @throws IllegalArgumentException if the user types "cancel"
      */
     @Override
     protected boolean getIsMember(Scanner scanner) {
-        System.out.print("Become a member? (y/n): ");
-        String input = Validator.validateString(scanner.nextLine()).toLowerCase();
-        if (!input.equals("y") && !input.equals("n")) {
-            throw new IllegalArgumentException("Invalid. Please enter y or n.");
-        }
-        return input.equals("y");
+        return Menu.askUntilValid(scanner, "Become a member? (y/n): ", Validator::validateConfirmation);
     }
 
     /**

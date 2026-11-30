@@ -1,5 +1,3 @@
-import java.util.Set;
-
 /**
  * Represents a general registered user in the system. 
  * Extends Person and serves as the superclass for Customer and Admin.
@@ -8,102 +6,133 @@ import java.util.Set;
  * @version 2.0
  * @since November 17, 2026
  */
-public abstract class User extends Person {
-    protected final int userID;
+public abstract class User extends Person implements Searchable {
+    /** The user's unique ID */
+    protected final int id;
+
+    /** The user type (e.g. Admin or Customer) */
     protected final String userType;
+
+    /** The user's unique username */
     protected String username;
+
+    /** The user's password for logging in */
     protected String password;
+
+    /** Header for printing details in the console */
     public static final String HEADER = buildHeader();
 
-    // ==================== Constructor  ====================
     /**
      * Constructs a new User with the specified details.
      * 
-     * @param firstName the user's first name
-     * @param lastName  the user's last name
-     * @param userType  the type of user (e.g., "Customer" or "Admin")
-     * @param username  the user's unique username
-     * @param password  the user's password
+     * @param firstNameIn the user's first name
+     * @param lastNameIn  the user's last name
+     * @param idIn the user's unique ID
+     * @param userTypeIn  the type of user (e.g., "Customer" or "Admin")
+     * @param usernameIn  the user's unique username
+     * @param passwordIn  the user's password
      */
-    protected User(String firstName, String lastName, int userID, String userType, String username, String password) {
-        super(firstName, lastName);
-        this.userID = userID;
-        this.userType = userType;
-        this.username = username;
-        this.password = password;
+    protected User(String firstNameIn, String lastNameIn, int idIn, String userTypeIn, String usernameIn, String passwordIn) {
+        super(firstNameIn, lastNameIn);
+        this.id = idIn;
+        this.userType = userTypeIn;
+        this.username = usernameIn;
+        this.password = passwordIn;
     }
 
-    // ==================== Setters with Validation ====================
-
-    /**
-     * Sets the username to the inputted username if no other user has it.
-     * Throws an exception if the username already exists in the system.
-     * 
-     * @param usernames the set of all existing usernames in the system
-     * @param username  the requested new username
-     * @throws IllegalArgumentException if the username is not unique
-     */
-    public void setUsername(Set<String> usernames, String username) {
-        if (usernames.contains(username)) {
-            throw new IllegalArgumentException("Username already exists. Please choose a different username.");
-        }                        
-        this.username = username;
-    }
-
-    /**
-     * Sets the password to the inputted password if it is different from the old password.
-     * Throws an exception if the new password matches the current one.
-     * 
-     * @param password the new password
-     * @throws IllegalArgumentException if the new password is the same as the old password
-     */
-    public void setPassword(String password) {
-        if (this.password.equals(password)) {
-            throw new IllegalArgumentException("New password cannot be the same as your old password.");
-        }
-        this.password = password;
-    }
-
-    // ==================== Getters ====================
-
-    /** Getter for userID
-     *  @return the user's unique ID 
-     * */
-    public int getUserID() { return this.userID; }
-
-    /** Getter for userType 
-    * @return the user's type ("Admin" or "Customer") 
+    /** Sets the username to the inputted username 
+     * @param usernameIn the incoming username
     */
+    public void setUsername(String usernameIn) {                   
+        this.username = usernameIn;
+    }
+
+    /** Sets the password to the inputted password 
+     * @param passwordIn the incoming password 
+    */
+    public void setPassword(String passwordIn) {                   
+        this.password = passwordIn;
+    }
+
+    /** Gets the user ID
+     *  @return the user's unique ID */
+    public int getId() { return this.id; }
+
+    /** Gets the user type 
+    * @return the user's role in the system */
     public String getUserType() { return this.userType; }
 
-    /** Getter for username
+    /** Get the user's username
      * @return the user's unique username */
     public String getUsername() { return this.username; }
 
-    /** Getter for password
-     * @return the user's password */
+    /** Gets the user's password
+     * @return the user's password for logging in */
     public String getPassword() { return this.password; }
 
-    // ==================== toString method ====================
+
     /**
      * Builds the column labels for the user table, lined up with toString().
      * @return the labels followed by a divider line
      */
     private static String buildHeader() {
         String labels = String.format("%-5s %-15s %-15s %-15s %-13s %-8s %-8s",
-            "ID", "First Name", "Last Name", "Username", "Balance", "Member", "Type");
+        "ID", "First Name", "Last Name", "Username", "Balance", "Member?", "Type");
         return labels + "\n" + "-".repeat(labels.length());
     }
 
-    @Override
-     /** Overridden toString method 
-     * @return String containing all user information except the password
+    /** Checks whether the given password matches this user's password
+    * @param passwordIn the password entered at login
+    * @return true if it matches exactly, false otherwise */
+    public boolean checkPassword(String passwordIn) {
+        return passwordIn != null && this.password.equals(passwordIn.trim());
+    }
+
+    /**
+     * Checks if this user matches a search query by User ID, username, or full name.
+     * 
+     * @param query search query inputted by the user 
+     * @return true if the ID matches exactly, or the username or full name match partially 
      */
+    @Override
+    public boolean matches(String query) {
+        if (query == null || query.trim().isEmpty()){
+            return false;
+        }
+        String q = query.trim().toLowerCase();
+
+        // Try to match by ID 
+        boolean matchesId = false; 
+        try {
+            matchesId = (this.id == Integer.parseInt(q));
+        } catch (NumberFormatException e) { }
+
+        // Check username and full name
+        boolean matchesUsername = (this.username != null && this.username.toLowerCase().contains(q));
+        boolean matchesFirstName = (this.firstName != null && this.firstName.toLowerCase().contains(q));
+        boolean matchesLastName = (this.lastName != null && this.lastName.toLowerCase().contains(q));
+
+        return matchesId || matchesUsername || matchesFirstName || matchesLastName;
+    }
+
+    /**
+     * Returns this user's data as one row of the users CSV file, without a line break, with columns in this order:
+     * ID, First Name, Last Name, Money Available, Cars Purchased, Membership, Username, Password, User Type
+     *
+     * @return the comma-separated row
+     */
+    public abstract String toCsvRow();
+
+
+     /** Overridden toString method 
+     * @return String containing all user information 
+     */
+    @Override
     public String toString() {
         return "----------- User Profile: -----------\n"
             + "Name: " + this.getFirstName() + " " + this.getLastName() + "\n"
             + "User Type: " + this.userType + "\n"
-            + "User ID: " + this.userID + "\n"
+            + "User ID: " + this.id + "\n"
             + "Username: " + this.getUsername() + "\n"
             + "-------------------------------------";
     }

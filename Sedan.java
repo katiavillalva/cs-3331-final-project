@@ -1,45 +1,41 @@
 /**
- * Represents a Sedan vehicle. 
- * Extends the abstract class Car and provides methods unique to the subclass.
- * for sedan characteristics.
+ * Concrete subclass representing a Sedan vehicle in the dealership system.
+ * Extends the abstract Car class.
  * 
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 1.0
- * @since November 10, 2026
+ * @version 2.5
+ * @since November 25, 2026
  */
 public class Sedan extends Car {
 
     /**
-     * Constructs a new Sedan with the specified attributes.
-     * Automatically sets the car type to "Sedan".
+     * Constructs a new Sedan instance with all specified attributes.
      * 
-     * @param id            Unique identifier for the car
-     * @param model         Model name of the car
-     * @param condition     Condition of the car (e.g., New, Used)
-     * @param price         Price of the car
-     * @param color         Color of the car
-     * @param capacity      Passenger seating capacity
-     * @param mileage       Car mileage in miles
-     * @param transmission  Transmission type (e.g., Automatic, Manual)
-     * @param fuelType      Fuel type (e.g., Gasoline, Electric, Hybrid)
-     * @param VIN           Vehicle Identification Number
-     * @param carsAvailable Quantity available in inventory
+     * @param id            the numerical car ID
+     * @param model         the model name
+     * @param condition     the vehicle condition (New/Used)
+     * @param price         the retail price
+     * @param color         the exterior color
+     * @param capacity      the seating capacity
+     * @param year          the manufacturing model year
+     * @param mileage       the accumulated mileage
+     * @param transmission  the transmission type
+     * @param hasTurbo      true if turbo-equipped
+     * @param fuelType      the fuel type
+     * @param VIN           the vehicle identification number
+     * @param carsAvailable the stock quantity
      */
     public Sedan(int id, String model, String condition, double price, String color, 
-                 int capacity, int mileage, String transmission, String fuelType, 
-                 String VIN, int carsAvailable) {
-        super(id, "Sedan", model, condition, price, color, capacity, mileage, transmission, fuelType, VIN, carsAvailable);
+                 int capacity, int year, int mileage, String transmission, 
+                 boolean hasTurbo, String fuelType, String VIN, int carsAvailable) {
+        super(id, "Sedan", model, condition, price, color, capacity, year, mileage, transmission, hasTurbo, fuelType, VIN, carsAvailable);
     }
 
     /**
-     * Displays sedan-specific specifications such as body style and trunk configuration.
+     * Displays Sedan-specific specifications and details.
      */
     @Override
     public void displayCarSpecs() {
-        System.out.println("--- Sedan Specific Specifications ---");
-        System.out.println("Body Style: 4-Door Passenger Sedan");
-        System.out.println("Trunk Capacity: Separate enclosed trunk compartment");
-        System.out.println("Design: Aerodynamic comfort and fuel efficiency");
-        System.out.println("-------------------------------------");
+        System.out.println("[Sedan Specs] " + toString());
     }
 }
