@@ -111,20 +111,14 @@ public class CarFactory {
         String model = Validator.validateString(modelIn);
         String condition = Validator.validateType(conditionIn, CONDITION_TYPES, "condition");
         condition = condition.substring(0, 1).toUpperCase() + condition.substring(1);   // "new" becomes "New"
-        double price = Validator.validateNonnegativeDouble(priceIn);
-        if (price == 0) {
-            throw new IllegalArgumentException("Invalid. Price must be greater than 0.");
-        }
+        double price = Validator.validatePositiveDouble(priceIn, "Price");
         String color = Validator.validateString(colorIn);
         int capacity = Validator.validateWholeNumber(capacityIn, "Capacity");
         int year = Validator.validateWholeNumber(yearIn, "Year");
         int mileage = Validator.validateNonnegativeInt(mileageIn, "Mileage");
         String transmission = Validator.validateString(transmissionIn);
         String fuelType = Validator.validateString(fuelTypeIn);
-        String vin = Validator.validateString(vinIn).toUpperCase();
-        if (vin.length() != 17) {
-            throw new IllegalArgumentException("Invalid. VIN must be exactly 17 characters.");
-        }
+        String vin = Validator.validateVIN(vinIn);
         int carsAvailable = Validator.validateNonnegativeInt(carsAvailableIn, "Cars available");
 
         String turbo = (hasTurboIn == null) ? "" : hasTurboIn.trim();

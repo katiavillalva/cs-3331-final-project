@@ -108,10 +108,8 @@ public class CustomerMenu extends UserMenu {
      * @throws IllegalArgumentException if the amount is not a number greater than 0
      */
     private void handleUpdateMoney() {
-        double amount = Validator.validateNonnegativeDouble(ask("Enter additional money to add ($): "));
-        if (!this.customer.addFunds(amount)) {
-            throw new IllegalArgumentException("Amount must be greater than 0.");
-        }
+        double amount = Validator.validatePositiveDouble(ask("Enter additional money to add ($): "), "Amount");
+        this.customer.addFunds(amount);
         save();
         System.out.printf("Money updated successfully! Added $%,.2f. New balance: $%,.2f%n", amount, this.customer.getMoneyAvailable());
         this.logger.writeLog(this.customer.getUsername(), String.format("Added $%.2f to balance.", amount));
@@ -198,7 +196,7 @@ public class CustomerMenu extends UserMenu {
             Invoice invoice = this.dealership.sellCar(this.customer, carToSell);
             save();
             System.out.println(invoice);
-            System.out.println("Congratulations! Car purchased successfully.");
+            System.out.println("Congratulations! Car purchased successfully. Your Invoice ID is " + invoice.getInvoiceID() + ".");
             this.logger.writeLog(this.customer.getUsername(),
                     "Purchased car ID " + carId + " (invoice #" + invoice.getInvoiceID() + ").");
         } catch (InsufficientFundsException e) {
@@ -218,8 +216,9 @@ public class CustomerMenu extends UserMenu {
             System.out.println("No purchase invoices found for this account.");
             return;
         }
+        System.out.println("\nYour invoices:");
         displayInvoiceSummaries(invoices);
-        Invoice chosen = chooseInvoice(invoices, "\nEnter Invoice ID to view in detail (or 0 to go back): ");
+        Invoice chosen = chooseInvoice(invoices, "\nEnter the Invoice ID of the invoice to view (or 0 to go back): ");
         if (chosen != null) {
             System.out.println(chosen);
             this.logger.writeLog(this.customer.getUsername(), "Viewed invoice #" + chosen.getInvoiceID() + ".");
@@ -242,8 +241,9 @@ public class CustomerMenu extends UserMenu {
             return;
         }
 
+        System.out.println("\nPurchases you can return:");
         displayInvoiceSummaries(returnable);
-        Invoice chosen = chooseInvoice(returnable, "\nEnter the Invoice ID of the car to return (or 0 to cancel): ");
+        Invoice chosen = chooseInvoice(returnable, "\nEnter the Invoice ID of the purchase to return (or 0 to cancel): ");
         if (chosen == null) {
             return;
         }
@@ -296,7 +296,7 @@ public class CustomerMenu extends UserMenu {
                     return invoice;
                 }
             }
-            System.out.println("Invoice ID not found.");
+            System.out.println("No invoice with that Invoice ID in the list above.");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
@@ -310,8 +310,8 @@ public class CustomerMenu extends UserMenu {
      */
     private void displayInvoiceSummaries(List<Invoice> invoices) {
         for (Invoice invoice : invoices) {
-            System.out.printf("  Invoice #%d | Car ID %d (%s) | VIN %s | Total Paid: $%,.2f%s%n",
-                    invoice.getInvoiceID(), invoice.getCarSoldId(), invoice.getCarSoldType(),
+            System.out.printf("  Invoice ID: %-4d | %s (car ID %d) | VIN %s | Total Paid: $%,.2f%s%n",
+                    invoice.getInvoiceID(), invoice.getCarSoldType(), invoice.getCarSoldId(),
                     invoice.getCarSoldVIN(), invoice.getTotalPaid(), invoice.isReturned() ? " | RETURNED" : "");
         }
     }

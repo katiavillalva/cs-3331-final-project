@@ -46,6 +46,7 @@ public class AdminMenu extends UserMenu {
         }
     }
 
+    // ================================= Manage Users =====================================
 
     /** Menu for managing users (Add, View, Update, Delete, Back). */
     private void runManageUsersMenu() {
@@ -192,7 +193,7 @@ public class AdminMenu extends UserMenu {
             String fuelType = Menu.askUntilValid(this.scanner, "Fuel Type: ", Validator::validateString);
             String transmission = Menu.askUntilValid(this.scanner, "Transmission: ", Validator::validateString);
             String vin = Menu.askUntilValid(this.scanner, "VIN (17 characters): ", this::validateNewVin);
-            double price = Menu.askUntilValid(this.scanner, "Price ($): ", this::validatePositivePrice);
+            double price = Menu.askUntilValid(this.scanner, "Price ($): ", this::checkPrice);
             int stock = Menu.askUntilValid(this.scanner, "Cars Available: ", this::checkCarsAvailable);
             int year = Menu.askUntilValid(this.scanner, "Year: ", this::checkYear);
             boolean hasTurbo = Menu.askUntilValid(this.scanner, "Turbo? (y/n, blank for no): ", this::checkTurbo);
@@ -294,17 +295,15 @@ public class AdminMenu extends UserMenu {
     }
 
     /**
-     * Checks that a VIN is 17 characters long and not already used by a car in the inventory.
+     * Checks that a VIN has the right format (17 letters or digits) and is not already used by a car
+     * in the inventory.
      *
      * @param input the VIN entered
      * @return the VIN in uppercase
-     * @throws IllegalArgumentException if the VIN is blank, the wrong length, or already in use
+     * @throws IllegalArgumentException if the VIN has the wrong format or is already in use
      */
     private String validateNewVin(String input) {
-        String vin = Validator.validateString(input).toUpperCase();
-        if (vin.length() != 17) {
-            throw new IllegalArgumentException("Invalid. VIN must be exactly 17 characters.");
-        }
+        String vin = Validator.validateVIN(input);
         for (Car car : this.dealership.getInventory().getAll()) {
             if (car.getVIN().equalsIgnoreCase(vin)) {
                 throw new IllegalArgumentException("Invalid. A car with that VIN is already in the inventory.");
@@ -318,14 +317,10 @@ public class AdminMenu extends UserMenu {
      *
      * @param input the price entered
      * @return the price
-     * @throws IllegalArgumentException if the price is not a number or is 0 or less
+     * @throws IllegalArgumentException if the price is not a number greater than 0
      */
-    private double validatePositivePrice(String input) {
-        double price = Validator.validateNonnegativeDouble(input);
-        if (price == 0) {
-            throw new IllegalArgumentException("Invalid. Price must be greater than 0.");
-        }
-        return price;
+    private double checkPrice(String input) {
+        return Validator.validatePositiveDouble(input, "Price");
     }
 
     /**
@@ -365,7 +360,7 @@ public class AdminMenu extends UserMenu {
         Menu menu = new Menu(List.of("Change Price", "Change Cars Available", "Back"), "UPDATE CAR");
         switch (menu.getChoice(this.scanner)) {
             case 1 -> {
-                target.setPrice(Validator.validateNonnegativeDouble(ask("Enter new price ($): ")));
+                target.setPrice(Validator.validatePositiveDouble(ask("Enter new price ($): "), "Price"));
                 save();
                 System.out.println("Price updated successfully!");
                 this.logger.writeLog(this.admin.getUsername(), "Updated price for car ID " + target.getId() + ".");
@@ -398,7 +393,6 @@ public class AdminMenu extends UserMenu {
             System.out.println("Deletion cancelled.");
         }
     }
-
 
     /**
      * Displays the dealership's total revenue, then the number of cars sold and revenue earned

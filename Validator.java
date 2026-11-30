@@ -106,4 +106,31 @@ public class Validator {
             throw new IllegalArgumentException("Input cannot contain commas.");
         }
     }
+
+    /** Returns the input as a double if it is a number greater than 0
+     * @param input the String to validate
+     * @param name the attribute name used in the error message
+     * @return the number
+     * @throws IllegalArgumentException if the input is blank, not a number, or not greater than 0
+     */
+    public static double validatePositiveDouble(String input, String name) {
+        double number = validateNonnegativeDouble(input);
+        if (number == 0) {
+            throw new IllegalArgumentException("Invalid. " + name + " must be greater than 0.");
+        }
+    return number;
+    }
+
+    /** Returns the VIN in uppercase if it is exactly 17 letters or digits
+     * @param input the String to validate
+     * @return the trimmed VIN in uppercase
+     * @throws IllegalArgumentException if the VIN is blank or is not exactly 17 letters or digits
+     */
+    public static String validateVIN(String input) {
+        String vin = validateNonempty(input).toUpperCase();
+        if (!vin.matches("[A-Z0-9]{17}")) {
+            throw new IllegalArgumentException("Invalid. VIN must be exactly 17 letters or digits.");
+        }
+        return vin;
+    }
 }
