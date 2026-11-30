@@ -3,7 +3,7 @@
  * Records whether the purchase was later returned, and creates a string for nicely displaying the invoice.
  *
  * @author Jean Jose Rendon Sifontes, Katia Villalva
- * @version 2.9
+ * @version 3.0
  * @since November 25, 2026
  */
 public class Invoice {
@@ -75,7 +75,7 @@ public class Invoice {
 
     /**
      * Constructs an Invoice from saved data, keeping its original ID and return status.
-     * Increments nextInvoiceId
+     * Moves the ID counter past this ID so new invoices never reuse it.
      *
      * @param invoiceIdIn the invoice's saved ID
      * @param dealershipNameIn the name of the dealership that sold the car
@@ -170,8 +170,8 @@ public class Invoice {
     public String toString() {
         String title = this.dealershipName.toUpperCase() + " PURCHASE INVOICE";
         int padding = Math.max(0, (Menu.WIDTH - title.length()) / 2);       // centres the title
-        String discountLabel = String.format("Member Discount (%.0f%%):", CarDealership.MEMBERSHIP_DISCOUNT * 100);
-        String taxLabel = String.format("State Sales Tax (%.2f%%):", CarDealership.SALES_TAX_RATE * 100);
+        String discountLabel = String.format("Member Discount (%.0f%%):", CarDealership.getMembershipDiscount() * 100);
+        String taxLabel = String.format("State Sales Tax (%.2f%%):", CarDealership.getSalesTaxRate() * 100);
 
         String invoice =
             "\n" + "=".repeat(Menu.WIDTH) +

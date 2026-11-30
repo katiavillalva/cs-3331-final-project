@@ -34,19 +34,19 @@ public class CarDealership {
     private static final UserFactory USER_FACTORY = new UserFactory();
 
     /** The sales tax to apply to car sales. */
-    public static final double SALES_TAX_RATE = 0.0625;
+    private static final double SALES_TAX_RATE = 0.0625;
 
     /** The discount to apply to car sales to members */
-    public static final double MEMBERSHIP_DISCOUNT = 0.10;
+    private static final double MEMBERSHIP_DISCOUNT = 0.10;
 
     /** The file storing all users */
-    public static final String USERS_FILE = "user_data.csv";
+    private static final String USERS_FILE = "user_data.csv";
 
     /** The file storing all cars */
-    public static final String CARS_FILE = "car_data.csv";
+    private static final String CARS_FILE = "car_data.csv";
 
     /** The file storing all invoices */
-    public static final String INVOICES_FILE = "invoices.csv";
+    private static final String INVOICES_FILE = "invoices.csv";
 
     /** Object for storing and managing cars in the dealership inventory */
     private final CarInventory inventory = new CarInventory(CAR_FACTORY);
@@ -54,7 +54,6 @@ public class CarDealership {
     /** Object storing and managing all current users in the dealership */
     private final UserRegistry userRegistry = new UserRegistry(USER_FACTORY);
 
-    // ================================= Constructor =====================================
     /**
      * Constructs a new CarDealership with the specified name.
      *
@@ -64,8 +63,6 @@ public class CarDealership {
     public CarDealership(String nameIn) {
         setName(nameIn);
     }
-
-    // ================================= Setters =====================================
 
     /**
      * Sets the name of the car dealership.
@@ -80,13 +77,26 @@ public class CarDealership {
         this.name = nameIn;
     }
 
-    // ================================= Getters =====================================
     /**
      * Gets the name of the dealership.
      *
      * @return the dealership name
      */
     public String getName() { return this.name; }
+
+    /**
+     * Gets the sales tax rate applied to every purchase.
+     *
+     * @return the sales tax rate as a decimal (0.0625 means 6.25%)
+     */
+    public static double getSalesTaxRate() { return SALES_TAX_RATE; }
+
+    /**
+     * Gets the discount rate given to members on every purchase.
+     *
+     * @return the membership discount rate as a decimal (0.10 means 10%)
+     */
+    public static double getMembershipDiscount() { return MEMBERSHIP_DISCOUNT; }
 
     /**
      * Gets the revenue of the dealership.
@@ -109,6 +119,7 @@ public class CarDealership {
     /** Gets the dealership's user registry
     *  @return the user registry */
     public UserRegistry getUserRegistry() { return this.userRegistry; }
+
     /** Creates a car from values entered by an admin and adds it to the inventory
      *  @return true if the car was added, false if its VIN is already in the inventory
      *  @throws IllegalArgumentException if any value is invalid */
@@ -127,8 +138,6 @@ public class CarDealership {
         return this.userRegistry.add(USER_FACTORY.createUser(userType, firstName, lastName, username,
                 password, moneyAvailable, isMember));
     }
-
-    // ================================== Other methods ===============================================
 
     /**
      * Processes a car purchase: calculates the price, charges the customer, updates stock,

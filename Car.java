@@ -134,6 +134,14 @@ public abstract class Car implements Searchable {
     public int getCarsAvailable() { return this.carsAvailable; }
 
     /**
+     * Set the color of the car exterior
+     * @param colorIn the color of the car 
+     */
+    public void setColor(String colorIn){ 
+        this.color = colorIn;
+    }
+
+    /**
      * Updates the stock count available in inventory.
      * @param carsAvailableIn new inventory stock count
      * @throws IllegalArgumentException if carsAvailableIn is negative
