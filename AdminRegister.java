@@ -1,4 +1,3 @@
-import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -10,9 +9,6 @@ import java.util.Scanner;
  * @since November 17, 2026
  */
 public class AdminRegister extends Register {
-    /** The allowed user types, in lowercase */
-    private static final List<String> USER_TYPES = List.of("admin", "customer");
-
     /** The logged-in admin who is registering the new user */
     private final Admin admin;
 
@@ -51,7 +47,7 @@ public class AdminRegister extends Register {
      * @throws IllegalArgumentException if it is not one of the allowed types
      */
     private String checkUserType(String input) {
-        return Validator.validateType(input, USER_TYPES, "user type");
+        return Validator.validateType(input, UserFactory.USER_TYPES, "user type");
     }
 
     /**

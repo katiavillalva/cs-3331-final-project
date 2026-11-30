@@ -46,8 +46,6 @@ public class AdminMenu extends UserMenu {
         }
     }
 
-    // ================================= Manage Users =====================================
-
     /** Menu for managing users (Add, View, Update, Delete, Back). */
     private void runManageUsersMenu() {
         Menu menu = new Menu(List.of("Add", "View", "Update", "Delete", "Back"), "MANAGE USERS");
