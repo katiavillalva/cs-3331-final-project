@@ -19,8 +19,6 @@ public abstract class User extends Person implements Searchable {
     /** The user's password for logging in */
     protected String password;
 
-    /** Header for printing details in the console */
-    public static final String HEADER = buildHeader();
 
     /**
      * Constructs a new User with the specified details.
@@ -69,17 +67,6 @@ public abstract class User extends Person implements Searchable {
     /** Gets the user's password
      * @return the user's password for logging in */
     public String getPassword() { return this.password; }
-
-
-    /**
-     * Builds the column labels for the user table, lined up with toString().
-     * @return the labels followed by a divider line
-     */
-    private static String buildHeader() {
-        String labels = String.format("%-5s %-15s %-15s %-15s %-13s %-8s %-8s",
-        "ID", "First Name", "Last Name", "Username", "Balance", "Member?", "Type");
-        return labels + "\n" + "-".repeat(labels.length());
-    }
 
     /** Checks whether the given password matches this user's password
     * @param passwordIn the password entered at login
