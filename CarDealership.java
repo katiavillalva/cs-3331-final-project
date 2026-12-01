@@ -24,7 +24,7 @@ public class CarDealership {
     /** Sorted map storing all invoices in the dealership with the unique invoice IDs as the keys and the Invoice objects as the values */
     private final Map<Integer, Invoice> invoices = new TreeMap<Integer, Invoice>();
 
-    /** The total revenue made by the dealership from car sales, after discounts and refunds and not including sales tax */
+    /** The total net revenue made by the dealership from car sales, after discounts and refunds and not including sales tax */
     private double revenue = 0.0;
 
     /** The factory used to create Car objects based on their type. */

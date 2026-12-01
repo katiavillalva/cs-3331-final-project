@@ -30,7 +30,7 @@ public class CustomerMenu extends UserMenu {
     /** Displays the customer menu until the customer logs out. */
     @Override
     public void run() {
-        Menu menu = new Menu(List.of("Manage Profile", "Browse Cars", "View Invoice", "Return", "Logout"),
+        Menu menu = new Menu(List.of("Manage Profile", "Browse Cars", "View Invoice", "Return a Car", "Logout"),
                              "CUSTOMER MENU");
         boolean running = true;
         while (running) {
