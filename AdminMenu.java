@@ -152,7 +152,7 @@ public class AdminMenu extends UserMenu {
 
     /** Menu for managing cars (Add, View, Update, Delete, Back). */
     private void runManageCarsMenu() {
-        Menu menu = new Menu(List.of("Add", "View", "Update", "Delete", "Back"), "MANAGE CARS");
+        Menu menu = new Menu(List.of("Add Car", "View Cars", "Update Car", "Delete Car", "Back"), "MANAGE CARS");
         boolean managing = true;
         while (managing) {
             int choice = menu.getChoice(this.scanner);
